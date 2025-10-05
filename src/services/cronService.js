@@ -63,8 +63,16 @@ class CronService {
      */
     destroyAllJobs() {
         this.jobs.forEach((job, guildId) => {
-            job.destroy();
-            console.log(`✅ Cron job dihapus untuk guild ${guildId}`);
+            try {
+                if (job && typeof job.destroy === 'function') {
+                    job.destroy();
+                } else if (job && typeof job.stop === 'function') {
+                    job.stop();
+                }
+                console.log(`✅ Cron job dihapus untuk guild ${guildId}`);
+            } catch (error) {
+                console.error(`❌ Error menghapus cron job untuk guild ${guildId}:`, error.message);
+            }
         });
         this.jobs.clear();
     }

@@ -76,6 +76,7 @@ check-*.js
 register-*.js
 prepare-*.js
 refresh-*.js
+check-permissions.js
 
 # Replit specific
 .replit

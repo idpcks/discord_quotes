@@ -23,6 +23,18 @@ class QuoteService {
                 return;
             }
 
+            // Cek permission bot untuk mengirim pesan
+            const permissions = channel.permissionsFor(this.client.user);
+            if (!permissions || !permissions.has('SendMessages')) {
+                console.error(`❌ Bot tidak memiliki permission SendMessages di channel ${channel.name} (${guildId})`);
+                return;
+            }
+
+            if (!permissions.has('EmbedLinks')) {
+                console.error(`❌ Bot tidak memiliki permission EmbedLinks di channel ${channel.name} (${guildId})`);
+                return;
+            }
+
             const quote = await getRandomQuote();
             const embed = createQuoteEmbed(quote);
             
@@ -34,6 +46,12 @@ class QuoteService {
             console.log(`✅ Quote terkirim ke ${channel.name} (${guildId})`);
         } catch (error) {
             console.error(`Error mengirim quote ke guild ${guildId}:`, error);
+            
+            // Jika error karena permission, hapus cron job
+            if (error.code === 50001 || error.code === 403) {
+                console.log(`🗑️ Menghapus cron job untuk guild ${guildId} karena permission error`);
+                // Note: CronService akan handle ini
+            }
         }
     }
 

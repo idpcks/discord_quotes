@@ -69,14 +69,22 @@ events.forEach(event => {
 // Graceful shutdown
 process.on('SIGINT', () => {
     console.log('Shutting down bot...');
-    cronService.destroyAllJobs();
+    try {
+        cronService.destroyAllJobs();
+    } catch (error) {
+        console.error('Error destroying cron jobs:', error.message);
+    }
     client.destroy();
     process.exit(0);
 });
 
 process.on('SIGTERM', () => {
     console.log('Shutting down bot...');
-    cronService.destroyAllJobs();
+    try {
+        cronService.destroyAllJobs();
+    } catch (error) {
+        console.error('Error destroying cron jobs:', error.message);
+    }
     client.destroy();
     process.exit(0);
 });
