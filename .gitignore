@@ -86,6 +86,8 @@ replit.nix
 # Documentation for deployment
 README-REPLIT.md
 DEPLOYMENT-GUIDE.md
+REPLIT-SYNC-GUIDE.md
+CRON-TROUBLESHOOTING.md
 
 # Temporary files
 *.tmp
